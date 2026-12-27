@@ -1,0 +1,6 @@
+InvoiceId,BillingCurrency,BilledCost,SubAccountId
+demo-1,EUR,40.005,team-a
+demo-1,EUR,26.00,team-b
+demo-1,EUR,-1.00,team-b
+demo-1,EUR,30.01,pool
+demo-1,EUR,4.99,

@@ -1,0 +1,15 @@
+{
+  "invoice_id": "demo-1",
+  "currency": "EUR",
+  "invoice_minor": 10000,
+  "rounding": "half_even",
+  "accounts": {
+    "team-a": "app",
+    "team-b": "ops",
+    "pool": "shared"
+  },
+  "shared_weights": {
+    "app": 1,
+    "ops": 2
+  }
+}

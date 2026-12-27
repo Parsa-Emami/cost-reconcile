@@ -16,7 +16,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 | R04 | Product specification | Draft | Define the MVP input, output, acceptance fixtures, compatibility and exit behavior. |
 | R05 | Architecture | Draft | Review trust boundaries, isolation and failure behavior. Record decisions as ADRs. |
 | R06 | Proof of concept | Implemented | Run the local CLI against passing, failing and invalid fixtures. |
-| R07 | Core engine | Planned | Import local FOCUS data. Validate currency and precision before applying explicit rounding and shared-cost allocation rules, and preserve signed credits and evidence traceability. |
+| R07 | Core engine | Partial | [Local FOCUS CSV subset](docs/cli.md#single-invoice-focus-csv) validates currency and precision, rounds per record, allocates shared costs and traces signed credits. Verify the supported columns, scales and allocation rules against representative exports before completing the MVP. |
 | R08 | CLI / API | Partial | Version the fixture and output contracts. Add upgrade and invalid-input coverage. |
 | R09 | Web workspace | Planned | Ship a local UI only if pilot feedback shows that it improves the evidence triage workflow. |
 | R10 | Integrations | Planned | Add a local adapter around one reference tool with reproducible fixtures and no mandatory paid credentials. |
@@ -33,7 +33,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 
 | Priority | Requirement | Evidence and remaining work |
 | --- | --- | --- |
-| P0 | Working software | R06 CLI present; R07 MVP planned |
+| P0 | Working software | R06 CLI present, R07 synthetic CSV workflow implemented |
 | P0 | OSI license | LICENSE |
 | P0 | Free core and local operation | Standard-library runtime; RULES.md |
 | P0 | Installation and English README | README.md |
