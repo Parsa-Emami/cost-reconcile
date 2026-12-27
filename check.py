@@ -1,8 +1,10 @@
 import argparse
+import csv
 import json
 from pathlib import Path
 
 from engine import evaluate
+from focus import reconcile_focus
 
 
 def unique_object(items):
@@ -14,22 +16,33 @@ def unique_object(items):
     return result
 
 
+def read_input(path):
+    limit = 2 * 1024 * 1024
+    with path.open("rb") as stream:
+        contents = stream.read(limit + 1)
+    if len(contents) > limit:
+        raise ValueError("input exceeds size limit")
+    return contents
+
+
 def main():
     parser = argparse.ArgumentParser(description="Reconcile allocated, shared and unattributed costs against a stated invoice total.")
-    parser.add_argument("fixture", type=Path)
+    parser.add_argument("fixture", type=Path, help="JSON fixture or FOCUS invoice policy")
+    parser.add_argument("--focus", type=Path, metavar="CSV", help="read a local FOCUS CSV using the policy")
     options = parser.parse_args()
     try:
-        if options.fixture.stat().st_size > 2 * 1024 * 1024:
-            raise ValueError("fixture exceeds size limit")
-        data = json.loads(options.fixture.read_text(encoding="utf-8"),
-                          object_pairs_hook=unique_object)
+        data = json.loads(read_input(options.fixture).decode("utf-8"), object_pairs_hook=unique_object)
         if not isinstance(data, dict):
             raise ValueError("fixture must be a JSON object")
-        findings = evaluate(data, options.fixture)
+        extra = {}
+        if options.focus is None:
+            findings = evaluate(data, options.fixture)
+        else:
+            findings, extra["evidence"] = reconcile_focus(data, read_input(options.focus))
         # An exact residual can have more decimal digits than either input.
         status = "findings" if findings else "ok"
-        report = json.dumps({"status": status, "findings": findings}, sort_keys=True)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        report = json.dumps({"status": status, "findings": findings, **extra}, sort_keys=True)
+    except (csv.Error, OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
         print(json.dumps({"status": "invalid_input", "findings": []}))
         return 2
     print(report)

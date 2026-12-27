@@ -21,7 +21,15 @@ python3 check.py examples/finding.json
 python3 -m unittest discover -s tests -v
 ```
 
-The second command deliberately exits with status 1 and reports `invoice_unbalanced`.
+The finding fixture deliberately exits with status 1 and reports `invoice_unbalanced`.
+
+To reconcile one synthetic invoice from a local FOCUS CSV, run the following command.
+
+```sh
+python3 check.py examples/focus-policy.json --focus examples/focus.csv
+```
+
+The example balances at EUR 100.00. The report shows EUR 50.00 for `app`, EUR 45.01 for `ops` and EUR 4.99 unallocated. See the [FOCUS input contract](docs/cli.md#single-invoice-focus-csv) for rounding, shared allocation and supported currencies.
 
 - [CLI contract and examples](docs/cli.md)
 - [Architecture](docs/architecture.md) and [threat model](docs/threat-model.md)
