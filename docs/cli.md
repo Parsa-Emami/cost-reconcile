@@ -10,4 +10,6 @@ Run `python3 check.py <fixture.json>` from the repository or pass the absolute p
 
 The output contains a `findings` array. The negative fixture demonstrates `invoice_unbalanced`.
 
+Amounts and the computed residual are exact integers in minor units. If an amount or residual exceeds the Python runtime’s decimal conversion limit, the CLI returns `invalid_input` with exit 2. It does not round the residual or change the runtime limit.
+
 Run `python3 scripts/benchmark.py` for 100 measured evaluator invocations against the checked-in negative fixture after one warm-up. Results are machine-specific. See R12 before comparing performance across systems.

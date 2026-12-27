@@ -26,11 +26,13 @@ def main():
         if not isinstance(data, dict):
             raise ValueError("fixture must be a JSON object")
         findings = evaluate(data, options.fixture)
+        # An exact residual can have more decimal digits than either input.
+        status = "findings" if findings else "ok"
+        report = json.dumps({"status": status, "findings": findings}, sort_keys=True)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
         print(json.dumps({"status": "invalid_input", "findings": []}))
         return 2
-    status = "findings" if findings else "ok"
-    print(json.dumps({"status": status, "findings": findings}, sort_keys=True))
+    print(report)
     return int(bool(findings))
 
 
